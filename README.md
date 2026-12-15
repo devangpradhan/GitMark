@@ -22,10 +22,6 @@
 
 GitHub Stars only give you flat lists without nested folders, personal project links, workflow statuses, or private evaluation notes. **GitMark** turns a single JSON file ([data/gitmark.json](data/gitmark.json)) in your repository into a fast, static, searchable CMS hosted for free on GitHub Pages.
 
-<div align="center">
-  <img src="./public/images/heroimg.png" alt="GitMark Ninja Mascot" width="320" />
-</div>
-
 ---
 
 ## Key Features
