@@ -303,3 +303,23 @@ test('GitStorageService persists customTheme and customCss in localStorage', () 
     (globalThis as Record<string, unknown>).localStorage = prevStorage;
   }
 });
+
+test('GitStorageService.shouldShowLandingInitially respects config, dismissal, and token state', () => {
+  const prevStorage = (globalThis as Record<string, unknown>).localStorage;
+  try {
+    (globalThis as Record<string, unknown>).localStorage = createMemoryStorage();
+    const initial = GitStorageService.loadData();
+
+    assert.equal(GitStorageService.shouldShowLandingInitially({ ...initial.config, showLandingPage: true }), true);
+    assert.equal(GitStorageService.shouldShowLandingInitially({ ...initial.config, showLandingPage: false }), false);
+
+    GitStorageService.setLandingDismissed(true);
+    assert.equal(GitStorageService.shouldShowLandingInitially({ ...initial.config, showLandingPage: true }), false);
+
+    GitStorageService.setLandingDismissed(false);
+    GitStorageService.setGitHubToken('github_pat_example');
+    assert.equal(GitStorageService.shouldShowLandingInitially({ ...initial.config, showLandingPage: true }), false);
+  } finally {
+    (globalThis as Record<string, unknown>).localStorage = prevStorage;
+  }
+});

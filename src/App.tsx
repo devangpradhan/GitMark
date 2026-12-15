@@ -19,6 +19,7 @@ import { ThemeModal } from './components/cms/ThemeModal';
 import { ExportModal } from './components/export/ExportModal';
 import { CategoryModal } from './components/directories/CategoryModal';
 import { ProjectModal } from './components/projects/ProjectModal';
+import { LandingPage } from './components/landing/LandingPage';
 import { GitStorageService } from './services/gitStorage';
 import {
   applyThemeToDocument,
@@ -78,6 +79,9 @@ export const App: React.FC = () => {
   );
   const [themePreview, setThemePreview] = useState<ViewerThemePreference | null>(null);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [showLanding, setShowLanding] = useState<boolean>(() =>
+    GitStorageService.shouldShowLandingInitially(data.config)
+  );
 
   // Modals
   const [isRepoModalOpen, setIsRepoModalOpen] = useState(false);
@@ -537,6 +541,29 @@ export const App: React.FC = () => {
     setHasUncommittedChanges(false);
   };
 
+  const handleEnterWorkspace = (openSettings: boolean = false) => {
+    GitStorageService.setLandingDismissed(true);
+    setShowLanding(false);
+    if (openSettings) {
+      setIsCmsMode(true);
+      setIsSettingsModalOpen(true);
+    }
+  };
+
+  if (showLanding) {
+    return (
+      <LandingPage
+        config={data.config}
+        repoCount={data.repos.length}
+        categoryCount={data.categories.length}
+        projectCount={(data.projects || []).length}
+        isDark={isDark}
+        onToggleTheme={handleQuickToggleTheme}
+        onEnterWorkspace={handleEnterWorkspace}
+      />
+    );
+  }
+
   return (
     <div className="gl-app min-h-screen flex flex-col bg-slate-50 dark:bg-dark-950 text-slate-900 dark:text-dark-200 bg-radial-glow transition-colors">
       
@@ -552,6 +579,7 @@ export const App: React.FC = () => {
         onOpenExport={() => setIsExportModalOpen(true)}
         onOpenSettings={() => setIsSettingsModalOpen(true)}
         onOpenThemeModal={() => setIsThemeModalOpen(true)}
+        onOpenLanding={() => setShowLanding(true)}
         onToggleMobileSidebar={() => setIsMobileSidebarOpen((prev) => !prev)}
         isDark={isDark}
         themeMode={resolvedTheme.mode}

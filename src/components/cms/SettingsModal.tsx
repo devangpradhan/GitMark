@@ -42,6 +42,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [githubBranch, setGithubBranch] = useState(config.githubBranch);
   const [dataFile, setDataFile] = useState(config.dataFile);
   const [authorName, setAuthorName] = useState(config.authorName);
+  const [showLandingPage, setShowLandingPage] = useState(config.showLandingPage !== false);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,6 +56,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       setGithubBranch(config.githubBranch);
       setDataFile(config.dataFile);
       setAuthorName(config.authorName);
+      setShowLandingPage(config.showLandingPage !== false);
       setSavedSuccess(false);
       setError(null);
     }
@@ -70,6 +72,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     githubBranch: githubBranch.trim() || 'main',
     dataFile: dataFile.trim() || 'data/gitmark.json',
     authorName: authorName.trim(),
+    showLandingPage,
   });
 
   const handleSave = (e: React.FormEvent) => {
@@ -240,6 +243,23 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               className="w-full px-2.5 py-1.5 rounded-md bg-slate-100 dark:bg-dark-850 border border-slate-200 dark:border-dark-750 text-slate-900 dark:text-white focus:outline-none"
             />
           </div>
+
+          <label className="p-3 rounded-md bg-slate-50 dark:bg-dark-850 border border-slate-200 dark:border-dark-750 flex items-start gap-2.5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={showLandingPage}
+              onChange={(e) => setShowLandingPage(e.target.checked)}
+              className="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-3.5 h-3.5"
+            />
+            <div className="space-y-0.5">
+              <div className="font-medium text-slate-900 dark:text-white">
+                Show landing page to first-time visitors
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-dark-400">
+                Keep enabled for an open-source showcase, or uncheck after forking to open straight into your bookmark index.
+              </p>
+            </div>
+          </label>
 
           {onOpenThemeModal && (
             <div className="p-3 rounded-md bg-slate-50 dark:bg-dark-850 border border-slate-200 dark:border-dark-750 flex items-center justify-between gap-3">

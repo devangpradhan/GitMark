@@ -26,6 +26,7 @@ interface NavbarProps {
   onOpenExport: () => void;
   onOpenSettings: () => void;
   onOpenThemeModal: () => void;
+  onOpenLanding?: () => void;
   onToggleMobileSidebar?: () => void;
   isDark: boolean;
   themeMode: ThemeMode;
@@ -46,6 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenExport,
   onOpenSettings,
   onOpenThemeModal,
+  onOpenLanding,
   onToggleMobileSidebar,
   isDark,
   themeMode,
@@ -70,21 +72,48 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Menu className="w-4 h-4" />
             </button>
           )}
-          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700 flex items-center justify-center overflow-hidden shadow-sm">
-            <img
-              src="./favico/apple-touch-icon.png"
-              alt={siteTitle}
-              className="w-6 h-6 object-contain"
-            />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-semibold text-sm text-slate-900 dark:text-white tracking-tight">
-              {siteTitle}
-            </span>
-            <span className="hidden sm:inline text-xs font-mono text-slate-500 dark:text-dark-400">
-              {repoCount} repos
-            </span>
-          </div>
+          {onOpenLanding ? (
+            <button
+              type="button"
+              onClick={onOpenLanding}
+              className="flex items-center gap-2.5 text-left group"
+              title="Back to overview page"
+            >
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700 flex items-center justify-center overflow-hidden shadow-sm group-hover:border-blue-500/50 transition-colors">
+                <img
+                  src="./favico/apple-touch-icon.png"
+                  alt={siteTitle}
+                  className="w-6 h-6 object-contain"
+                />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="font-semibold text-sm text-slate-900 dark:text-white tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                  {siteTitle}
+                </span>
+                <span className="hidden sm:inline text-xs font-mono text-slate-500 dark:text-dark-400">
+                  {repoCount} repos
+                </span>
+              </div>
+            </button>
+          ) : (
+            <>
+              <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700 flex items-center justify-center overflow-hidden shadow-sm">
+                <img
+                  src="./favico/apple-touch-icon.png"
+                  alt={siteTitle}
+                  className="w-6 h-6 object-contain"
+                />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <span className="font-semibold text-sm text-slate-900 dark:text-white tracking-tight">
+                  {siteTitle}
+                </span>
+                <span className="hidden sm:inline text-xs font-mono text-slate-500 dark:text-dark-400">
+                  {repoCount} repos
+                </span>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Center: Command Search Input */}

@@ -106,6 +106,7 @@ export interface GitMarkConfig {
   githubBranch: string;               // e.g. "main"
   dataFile: string;                   // Path in repo: "data/gitmark.json"
   autoSyncWithStars: boolean;
+  showLandingPage?: boolean;
   theme: ThemeMode;
   customTheme?: CustomThemeConfig;
 }

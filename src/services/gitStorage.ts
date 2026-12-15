@@ -4,6 +4,7 @@ import { INITIAL_GITMARK_DATA } from '../data/defaultData';
 const STORAGE_KEY = 'gitmark_data_v1';
 const DIRTY_KEY = 'gitmark_has_uncommitted_v1';
 const TOKEN_KEY = 'gitmark_github_token';
+const LANDING_DISMISSED_KEY = 'gitmark_landing_dismissed_v1';
 const PLACEHOLDER_REPO = 'username/gitmark';
 
 /**
@@ -205,6 +206,40 @@ export class GitStorageService {
     } catch {
       // ignore storage errors
     }
+  }
+
+  static hasDismissedLanding(): boolean {
+    try {
+      return localStorage.getItem(LANDING_DISMISSED_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  }
+
+  static setLandingDismissed(dismissed: boolean): void {
+    try {
+      if (dismissed) {
+        localStorage.setItem(LANDING_DISMISSED_KEY, 'true');
+      } else {
+        localStorage.removeItem(LANDING_DISMISSED_KEY);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }
+
+  /**
+   * Determine whether the initial view should be the Landing Page or Workspace.
+   * Disabled explicitly via config.showLandingPage === false, or skipped for returning/authenticated users.
+   */
+  static shouldShowLandingInitially(config: GitMarkConfig): boolean {
+    if (config.showLandingPage === false) {
+      return false;
+    }
+    if (this.hasDismissedLanding() || this.hasUncommittedChanges() || Boolean(this.getGitHubToken())) {
+      return false;
+    }
+    return true;
   }
 
   /**

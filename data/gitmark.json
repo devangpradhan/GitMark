@@ -10,6 +10,7 @@
     "githubBranch": "main",
     "dataFile": "data/gitmark.json",
     "autoSyncWithStars": false,
+    "showLandingPage": true,
     "theme": "dark"
   },
   "categories": [
