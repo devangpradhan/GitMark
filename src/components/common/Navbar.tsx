@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Github,
   UploadCloud,
   FileDown,
   Settings,
@@ -71,8 +70,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Menu className="w-4 h-4" />
             </button>
           )}
-          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700 flex items-center justify-center text-slate-900 dark:text-white shadow-sm">
-            <Github className="w-4 h-4" />
+          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-dark-800 border border-slate-300 dark:border-dark-700 flex items-center justify-center overflow-hidden shadow-sm">
+            <img
+              src="./favico/apple-touch-icon.png"
+              alt={siteTitle}
+              className="w-6 h-6 object-contain"
+            />
           </div>
           <div className="flex items-baseline gap-2">
             <span className="font-semibold text-sm text-slate-900 dark:text-white tracking-tight">
