@@ -1,5 +1,5 @@
-import { GitListData } from '../types';
-import rawGitlistData from '../../data/gitlist.json';
+import { GitMarkData } from '../types';
+import rawGitmarkData from '../../data/gitmark.json';
 
 export const LANGUAGE_COLORS: Record<string, string> = {
   TypeScript: '#3178c6',
@@ -26,7 +26,7 @@ export const LANGUAGE_COLORS: Record<string, string> = {
 };
 
 /**
- * Single source of truth seeded directly from data/gitlist.json.
- * When commits update data/gitlist.json on GitHub, the rebuild bundles the updated catalog.
+ * Single source of truth seeded directly from data/gitmark.json.
+ * When commits update data/gitmark.json on GitHub, the rebuild bundles the updated catalog.
  */
-export const INITIAL_GITLIST_DATA: GitListData = rawGitlistData as GitListData;
+export const INITIAL_GITMARK_DATA: GitMarkData = rawGitmarkData as GitMarkData;

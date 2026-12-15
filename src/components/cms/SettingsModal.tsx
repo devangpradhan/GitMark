@@ -11,16 +11,16 @@ import {
   Loader2,
   Palette,
 } from 'lucide-react';
-import { GitListConfig, GitListData } from '../../types';
+import { GitMarkConfig, GitMarkData } from '../../types';
 import { GitStorageService } from '../../services/gitStorage';
 
 interface SettingsModalProps {
   isOpen: boolean;
   onClose: () => void;
-  config: GitListConfig;
+  config: GitMarkConfig;
   hasUncommittedChanges: boolean;
-  onSaveConfig: (newConfig: GitListConfig) => void;
-  onSyncFromGitHub: (syncedData: GitListData) => void;
+  onSaveConfig: (newConfig: GitMarkConfig) => void;
+  onSyncFromGitHub: (syncedData: GitMarkData) => void;
   onDiscardChanges: () => void;
   onOpenThemeModal?: () => void;
 }
@@ -62,13 +62,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   if (!isOpen) return null;
 
-  const buildCurrentConfig = (): GitListConfig => ({
+  const buildCurrentConfig = (): GitMarkConfig => ({
     ...config,
-    siteTitle: siteTitle.trim() || 'GitList',
+    siteTitle: siteTitle.trim() || 'GitMark',
     siteDescription: siteDescription.trim(),
     githubRepo: githubRepo.trim(),
     githubBranch: githubBranch.trim() || 'main',
-    dataFile: dataFile.trim() || 'data/gitlist.json',
+    dataFile: dataFile.trim() || 'data/gitmark.json',
     authorName: authorName.trim(),
   });
 
@@ -168,7 +168,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 type="text"
                 value={githubRepo}
                 onChange={(e) => setGithubRepo(e.target.value)}
-                placeholder="owner/gitlist"
+                placeholder="owner/gitmark"
                 required
                 className="w-full px-2.5 py-1.5 rounded-md bg-slate-100 dark:bg-dark-850 border border-slate-200 dark:border-dark-750 text-slate-900 dark:text-white focus:outline-none font-mono text-xs"
               />
@@ -198,7 +198,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               type="text"
               value={dataFile}
               onChange={(e) => setDataFile(e.target.value)}
-              placeholder="data/gitlist.json"
+              placeholder="data/gitmark.json"
               required
               className="w-full px-2.5 py-1.5 rounded-md bg-slate-100 dark:bg-dark-850 border border-slate-200 dark:border-dark-750 text-slate-900 dark:text-white focus:outline-none font-mono text-xs"
             />

@@ -1,10 +1,10 @@
-import { GitListData } from '../types';
+import { GitMarkData } from '../types';
 
 /**
  * Generates a clean Markdown document from the curated repositories,
  * categories, and directories.
  */
-export function generateAwesomeMarkdown(data: GitListData): string {
+export function generateAwesomeMarkdown(data: GitMarkData): string {
   const { config, categories, directories, repos } = data;
   const projects = data.projects || [];
   const projectMap = new Map(projects.map((p) => [p.id, p]));
@@ -16,7 +16,7 @@ export function generateAwesomeMarkdown(data: GitListData): string {
 
   let md = `# ${config.siteTitle}\n\n`;
   md += `> ${config.siteDescription}\n\n`;
-  md += `Maintained with [GitList](https://github.com/${config.githubRepo}).  \n`;
+  md += `Maintained with [GitMark](https://github.com/${config.githubRepo}).  \n`;
   md += `Last updated: ${now}. Total repositories: ${repos.length}.\n\n`;
 
   // Table of Contents
@@ -81,8 +81,8 @@ export function generateAwesomeMarkdown(data: GitListData): string {
   }
 
   md += `---\n\n`;
-  md += `## About GitList\n\n`;
-  md += `Generated using GitList. Repositories, directories, projects, and tags are stored in \`${config.dataFile}\`.\n`;
+  md += `## About GitMark\n\n`;
+  md += `Generated using GitMark. Repositories, directories, projects, and tags are stored in \`${config.dataFile}\`.\n`;
 
   return md;
 }

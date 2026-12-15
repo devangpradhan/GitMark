@@ -4,12 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const tempDir = mkdtempSync(join(tmpdir(), 'gitlist-tests-'));
-const outfile = join(tempDir, 'gitlist.test.mjs');
+const tempDir = mkdtempSync(join(tmpdir(), 'gitmark-tests-'));
+const outfile = join(tempDir, 'gitmark.test.mjs');
 
 try {
   await build({
-    entryPoints: ['tests/gitlist.test.ts'],
+    entryPoints: ['tests/gitmark.test.ts'],
     bundle: true,
     platform: 'node',
     format: 'esm',

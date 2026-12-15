@@ -22,7 +22,7 @@ export interface RepoBookmark {
     url: string;
   };
   
-  // GitList Custom CMS Fields:
+  // GitMark Custom CMS Fields:
   directoryId: string;                // Parent directory ID (e.g. "frontend-frameworks")
   categoryId: string;                 // Top-level Category ID (e.g. "web-development")
   tags: string[];                     // Custom tags (e.g. ["#react", "#ui", "#production"])
@@ -31,7 +31,7 @@ export interface RepoBookmark {
   rating: number;                     // 1 to 5 star personal rating
   status: 'bookmarked' | 'evaluating' | 'production' | 'archived'; // Workflow status
   customLinks?: { label: string; url: string }[];
-  addedAt: string;                    // Date added to GitList
+  addedAt: string;                    // Date added to GitMark
   pinned?: boolean;                   // Pinned to top of category/list
 }
 
@@ -95,25 +95,25 @@ export interface CustomThemeConfig {
   customCss: string;
 }
 
-export interface GitListConfig {
+export interface GitMarkConfig {
   siteTitle: string;
   siteDescription: string;
   authorName: string;
   authorGithub: string;
   authorTwitter?: string;
   authorWebsite?: string;
-  githubRepo: string;                 // e.g. "username/gitlist"
+  githubRepo: string;                 // e.g. "username/gitmark"
   githubBranch: string;               // e.g. "main"
-  dataFile: string;                   // Path in repo: "data/gitlist.json"
+  dataFile: string;                   // Path in repo: "data/gitmark.json"
   autoSyncWithStars: boolean;
   theme: ThemeMode;
   customTheme?: CustomThemeConfig;
 }
 
-export interface GitListData {
+export interface GitMarkData {
   version: string;
   lastUpdated: string;
-  config: GitListConfig;
+  config: GitMarkConfig;
   categories: Category[];
   directories: Directory[];
   tags: Tag[];

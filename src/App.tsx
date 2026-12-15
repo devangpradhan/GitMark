@@ -33,8 +33,8 @@ import {
   Category,
   Directory,
   Project,
-  GitListConfig,
-  GitListData,
+  GitMarkConfig,
+  GitMarkData,
   CustomThemeConfig,
   ThemeMode,
 } from './types';
@@ -47,7 +47,7 @@ interface PendingConfirm {
 }
 
 export const App: React.FC = () => {
-  const [data, setData] = useState<GitListData>(() => GitStorageService.loadData());
+  const [data, setData] = useState<GitMarkData>(() => GitStorageService.loadData());
   const [hasUncommittedChanges, setHasUncommittedChanges] = useState<boolean>(() =>
     GitStorageService.hasUncommittedChanges()
   );
@@ -127,7 +127,7 @@ export const App: React.FC = () => {
   useEffect(() => {
     document.title = data.config.siteTitle
       ? `${data.config.siteTitle} - Open source repository bookmark manager`
-      : 'GitList';
+      : 'GitMark';
   }, [data.config.siteTitle]);
 
   useEffect(() => {
@@ -151,7 +151,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const updateData = (newData: GitListData, markDirty: boolean = true) => {
+  const updateData = (newData: GitMarkData, markDirty: boolean = true) => {
     setData(newData);
     GitStorageService.saveDataLocally(newData, markDirty);
     setHasUncommittedChanges(markDirty);
@@ -472,7 +472,7 @@ export const App: React.FC = () => {
     });
   };
 
-  const handleSaveConfig = (newConfig: GitListConfig) => {
+  const handleSaveConfig = (newConfig: GitMarkConfig) => {
     updateData({ ...data, config: newConfig });
   };
 
@@ -788,7 +788,7 @@ export const App: React.FC = () => {
 
       {/* Footer */}
       <footer className="gl-footer border-t border-slate-200 dark:border-dark-800 py-3 px-6 text-center text-[11px] text-slate-500 dark:text-dark-500 bg-white dark:bg-dark-950">
-        GitList repository index. Hostable directly on GitHub Pages.
+        GitMark repository index. Hostable directly on GitHub Pages.
       </footer>
 
       {/* Modals */}

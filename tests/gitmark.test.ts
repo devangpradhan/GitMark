@@ -7,7 +7,7 @@ import { parseGitHubRepo } from '../src/services/githubApi';
 import {
   encodeBase64Utf8,
   decodeBase64Utf8,
-  isValidGitListData,
+  isValidGitMarkData,
   resolveRepoConfig,
   GitStorageService,
 } from '../src/services/gitStorage';
@@ -22,7 +22,7 @@ import {
   resolveEffectiveTheme,
   sanitizeCustomTheme,
 } from '../src/services/themeService';
-import type { GitListData } from '../src/types';
+import type { GitMarkData } from '../src/types';
 
 function createMemoryStorage() {
   const store = new Map<string, string>();
@@ -58,17 +58,17 @@ test('parseGitHubRepo handles owner/repo and full URLs', () => {
 });
 
 test('UTF-8 base64 round-trip preserves Unicode characters', () => {
-  const original = JSON.stringify({ note: 'Namaste 🙏 — GitList 🚀', tags: ['café', '日本語'] });
+  const original = JSON.stringify({ note: 'Namaste 🙏 — GitMark 🚀', tags: ['café', '日本語'] });
   const encoded = encodeBase64Utf8(original);
   const withNewlines = encoded.replace(/(.{16})/g, '$1\n');
   assert.equal(decodeBase64Utf8(withNewlines), original);
 });
 
-test('data/gitlist.json passes schema validation', () => {
-  const raw = JSON.parse(readFileSync(resolve(process.cwd(), 'data/gitlist.json'), 'utf8'));
-  assert.equal(isValidGitListData(raw), true);
-  assert.equal(isValidGitListData({ repos: [] }), false);
-  assert.equal(isValidGitListData(null), false);
+test('data/gitmark.json passes schema validation', () => {
+  const raw = JSON.parse(readFileSync(resolve(process.cwd(), 'data/gitmark.json'), 'utf8'));
+  assert.equal(isValidGitMarkData(raw), true);
+  assert.equal(isValidGitMarkData({ repos: [] }), false);
+  assert.equal(isValidGitMarkData(null), false);
 });
 
 test('resolveRepoConfig infers owner/repo on GitHub Pages when placeholder is used', () => {
@@ -77,23 +77,23 @@ test('resolveRepoConfig infers owner/repo on GitHub Pages when placeholder is us
     (globalThis as Record<string, unknown>).window = {
       location: {
         hostname: 'devangpradhan.github.io',
-        pathname: '/GitList/',
+        pathname: '/GitMark/',
       },
     };
 
     const inferred = resolveRepoConfig({
-      siteTitle: 'GitList',
+      siteTitle: 'GitMark',
       siteDescription: 'Test',
       authorName: 'Dev',
       authorGithub: 'github',
-      githubRepo: 'username/gitlist',
+      githubRepo: 'username/gitmark',
       githubBranch: 'main',
-      dataFile: 'data/gitlist.json',
+      dataFile: 'data/gitmark.json',
       autoSyncWithStars: false,
       theme: 'dark',
     });
 
-    assert.equal(inferred.githubRepo, 'devangpradhan/GitList');
+    assert.equal(inferred.githubRepo, 'devangpradhan/GitMark');
     assert.equal(inferred.authorGithub, 'devangpradhan');
 
     const explicit = resolveRepoConfig({
@@ -116,7 +116,7 @@ test('GitStorageService preserves dirty local drafts and discards cleanly', () =
     assert.ok(initial.repos.length > 0);
     assert.equal(GitStorageService.hasUncommittedChanges(), false);
 
-    const modified: GitListData = {
+    const modified: GitMarkData = {
       ...initial,
       config: { ...initial.config, siteTitle: 'Custom Local Title' },
     };
@@ -133,7 +133,7 @@ test('GitStorageService preserves dirty local drafts and discards cleanly', () =
 });
 
 test('generateAwesomeMarkdown renders directories and ungrouped category repos', () => {
-  const sample: GitListData = {
+  const sample: GitMarkData = {
     version: '1.0.0',
     lastUpdated: '2026-01-01T00:00:00.000Z',
     config: {
@@ -141,9 +141,9 @@ test('generateAwesomeMarkdown renders directories and ungrouped category repos',
       siteDescription: 'Curated tools',
       authorName: 'Tester',
       authorGithub: 'tester',
-      githubRepo: 'tester/gitlist',
+      githubRepo: 'tester/gitmark',
       githubBranch: 'main',
-      dataFile: 'data/gitlist.json',
+      dataFile: 'data/gitmark.json',
       autoSyncWithStars: false,
       theme: 'dark',
     },
@@ -277,7 +277,7 @@ test('GitStorageService persists customTheme and customCss in localStorage', () 
   try {
     (globalThis as Record<string, unknown>).localStorage = createMemoryStorage();
     const initial = GitStorageService.loadData();
-    const updated: GitListData = {
+    const updated: GitMarkData = {
       ...initial,
       config: {
         ...initial.config,

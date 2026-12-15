@@ -1,6 +1,6 @@
-# GitList
+# GitMark
 
-Open-source, Git-backed repository bookmark manager and directory. Stores your curated repositories in `data/gitlist.json` and commits updates directly to your GitHub repository via the GitHub REST API — deployable for free on GitHub Pages with zero backend servers.
+Open-source, Git-backed repository bookmark manager and directory. Stores your curated repositories in `data/gitmark.json` and commits updates directly to your GitHub repository via the GitHub REST API — deployable for free on GitHub Pages with zero backend servers.
 
 ## Features
 
@@ -9,7 +9,7 @@ Open-source, Git-backed repository bookmark manager and directory. Stores your c
 - **GitHub metadata fetcher** for stars, forks, primary language, license, topics, and owner avatars.
 - **Starred repository importer** with pagination (`Load more`) and duplicate detection.
 - **Personal review fields**: Markdown-style notes, status (`Production`, `Testing`, `Bookmarked`, `Archived`), 1–5 star rating, and pinning.
-- **Direct Git commits** to `data/gitlist.json` via the GitHub Contents API, plus **Pull latest from GitHub** and local draft discard.
+- **Direct Git commits** to `data/gitmark.json` via the GitHub Contents API, plus **Pull latest from GitHub** and local draft discard.
 - **Markdown & JSON export/import** to generate a clean `README.md` awesome list or backup/restore your index.
 - **Responsive UI** with dark/light mode and Reader/Admin toggle.
 
@@ -40,16 +40,16 @@ The app runs at `http://localhost:3000`.
 ## Committing Changes from the Web UI
 
 1. Open **Settings** (gear icon) in the top bar.
-2. Set **Repository** to your `owner/repo` (auto-detected automatically when hosted on `*.github.io` if left as `username/gitlist`).
-3. Create a **Fine-Grained Personal Access Token** on GitHub scoped only to your GitList repository with **Repository permissions → Contents: Read and write** (stored only in your browser's `localStorage`).
-4. Make edits in **Admin** mode and click **Commit** to push updates directly to `data/gitlist.json`, which automatically triggers a GitHub Pages rebuild.
+2. Set **Repository** to your `owner/repo` (auto-detected automatically when hosted on `*.github.io` if left as `username/gitmark`).
+3. Create a **Fine-Grained Personal Access Token** on GitHub scoped only to your GitMark repository with **Repository permissions → Contents: Read and write** (stored only in your browser's `localStorage`).
+4. Make edits in **Admin** mode and click **Commit** to push updates directly to `data/gitmark.json`, which automatically triggers a GitHub Pages rebuild.
 
 ## Structure
 
 ```text
 .
 ├── .github/workflows/deploy.yml
-├── data/gitlist.json
+├── data/gitmark.json
 ├── public/
 ├── scripts/run-tests.mjs
 ├── src/
@@ -60,7 +60,7 @@ The app runs at `http://localhost:3000`.
 │   ├── types/
 │   ├── App.tsx
 │   └── main.tsx
-├── tests/gitlist.test.ts
+├── tests/gitmark.test.ts
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── index.html

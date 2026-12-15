@@ -196,13 +196,13 @@ export const ThemeModal: React.FC<ThemeModalProps> = ({
   };
 
   const handleDownloadCssFile = () => {
-    const blob = new Blob([draftCustom.customCss || '/* GitList Custom CSS */\n'], {
+    const blob = new Blob([draftCustom.customCss || '/* GitMark Custom CSS */\n'], {
       type: 'text/css;charset=utf-8',
     });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'gitlist-custom-theme.css';
+    a.download = 'gitmark-custom-theme.css';
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -140,7 +140,7 @@ export async function fetchUserStarredRepos(
 }
 
 /**
- * Convert GitHub API response to a GitList RepoBookmark object
+ * Convert GitHub API response to a GitMark RepoBookmark object
  */
 export function createBookmarkFromGitHub(
   apiData: GitHubApiResponse,

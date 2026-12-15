@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   toggleTheme,
   hasUncommittedChanges,
   repoCount,
-  siteTitle = 'GitList',
+  siteTitle = 'GitMark',
 }) => {
   return (
     <header className="gl-navbar sticky top-0 z-30 border-b border-slate-200 dark:border-dark-750 bg-white/90 dark:bg-dark-900/90 backdrop-blur-md transition-colors">

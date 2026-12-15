@@ -8,13 +8,13 @@ import {
   Loader2,
   ExternalLink,
 } from 'lucide-react';
-import { GitListData } from '../../types';
+import { GitMarkData } from '../../types';
 import { GitStorageService } from '../../services/gitStorage';
 
 interface CommitModalProps {
   isOpen: boolean;
   onClose: () => void;
-  data: GitListData;
+  data: GitMarkData;
   onCommitSuccess: () => void;
   onOpenSettings: () => void;
 }
@@ -64,7 +64,7 @@ export const CommitModal: React.FC<CommitModalProps> = ({
   };
 
   const hasToken = !!GitStorageService.getGitHubToken();
-  const isPlaceholderRepo = !data.config.githubRepo || data.config.githubRepo === 'username/gitlist';
+  const isPlaceholderRepo = !data.config.githubRepo || data.config.githubRepo === 'username/gitmark';
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">

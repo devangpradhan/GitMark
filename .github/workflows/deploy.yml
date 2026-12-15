@@ -1,4 +1,4 @@
-name: Deploy GitList to GitHub Pages
+name: Deploy GitMark to GitHub Pages
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
       - name: Run tests
         run: npm test
 
-      - name: Build GitList
+      - name: Build GitMark
         run: npm run build
 
       - name: Upload artifact

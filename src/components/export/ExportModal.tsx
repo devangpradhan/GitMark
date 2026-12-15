@@ -8,15 +8,15 @@ import {
   Download,
   AlertCircle,
 } from 'lucide-react';
-import { GitListData } from '../../types';
+import { GitMarkData } from '../../types';
 import { generateAwesomeMarkdown } from '../../services/markdownExport';
 import { GitStorageService } from '../../services/gitStorage';
 
 interface ExportModalProps {
   isOpen: boolean;
   onClose: () => void;
-  data: GitListData;
-  onImportSuccess: (imported: GitListData) => void;
+  data: GitMarkData;
+  onImportSuccess: (imported: GitMarkData) => void;
 }
 
 export const ExportModal: React.FC<ExportModalProps> = ({

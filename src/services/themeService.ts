@@ -1,7 +1,7 @@
-import { CustomThemeConfig, GitListConfig, ThemeBorderRadius, ThemeMode } from '../types';
+import { CustomThemeConfig, GitMarkConfig, ThemeBorderRadius, ThemeMode } from '../types';
 
-const VIEWER_THEME_KEY = 'gitlist_viewer_theme_v1';
-const CUSTOM_CSS_ELEMENT_ID = 'gitlist-custom-css';
+const VIEWER_THEME_KEY = 'gitmark_viewer_theme_v1';
+const CUSTOM_CSS_ELEMENT_ID = 'gitmark-custom-css';
 
 export const DEFAULT_CUSTOM_THEME: CustomThemeConfig = {
   name: 'Midnight Blue',
@@ -400,7 +400,7 @@ export interface EffectiveThemeResolution {
 }
 
 export function resolveEffectiveTheme(
-  config: Pick<GitListConfig, 'theme' | 'customTheme'>,
+  config: Pick<GitMarkConfig, 'theme' | 'customTheme'>,
   systemPrefersDark: boolean
 ): EffectiveThemeResolution {
   const mode: ThemeMode = config.theme || 'dark';
@@ -465,7 +465,7 @@ const DEFAULT_SLATE_VARS: Record<string, string> = {
  * Apply the resolved theme tokens, Tailwind CSS variables, and custom CSS to `document`.
  */
 export function applyThemeToDocument(
-  config: Pick<GitListConfig, 'theme' | 'customTheme'>,
+  config: Pick<GitMarkConfig, 'theme' | 'customTheme'>,
   systemPrefersDark: boolean = true
 ): EffectiveThemeResolution {
   const resolved = resolveEffectiveTheme(config, systemPrefersDark);

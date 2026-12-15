@@ -1,10 +1,10 @@
-import { GitListConfig, GitListData } from '../types';
-import { INITIAL_GITLIST_DATA } from '../data/defaultData';
+import { GitMarkConfig, GitMarkData } from '../types';
+import { INITIAL_GITMARK_DATA } from '../data/defaultData';
 
-const STORAGE_KEY = 'gitlist_data_v1';
-const DIRTY_KEY = 'gitlist_has_uncommitted_v1';
-const TOKEN_KEY = 'gitlist_github_token';
-const PLACEHOLDER_REPO = 'username/gitlist';
+const STORAGE_KEY = 'gitmark_data_v1';
+const DIRTY_KEY = 'gitmark_has_uncommitted_v1';
+const TOKEN_KEY = 'gitmark_github_token';
+const PLACEHOLDER_REPO = 'username/gitmark';
 
 /**
  * Encode a UTF-8 string into Base64 without deprecated escape/unescape helpers.
@@ -32,9 +32,9 @@ export function decodeBase64Utf8(base64: string): string {
 }
 
 /**
- * Validate minimal GitListData shape before accepting data from storage or import.
+ * Validate minimal GitMarkData shape before accepting data from storage or import.
  */
-export function isValidGitListData(value: unknown): value is GitListData {
+export function isValidGitMarkData(value: unknown): value is GitMarkData {
   if (!value || typeof value !== 'object') return false;
   const candidate = value as Record<string, unknown>;
   return (
@@ -50,7 +50,7 @@ export function isValidGitListData(value: unknown): value is GitListData {
  * If hosted on GitHub Pages (<owner>.github.io/<repo>) and config still has the template placeholder,
  * infer the target repository automatically.
  */
-export function resolveRepoConfig(config: GitListConfig): GitListConfig {
+export function resolveRepoConfig(config: GitMarkConfig): GitMarkConfig {
   if (config.githubRepo && config.githubRepo !== PLACEHOLDER_REPO) {
     return config;
   }
@@ -75,7 +75,7 @@ export function resolveRepoConfig(config: GitListConfig): GitListConfig {
   };
 }
 
-function withResolvedConfig(data: GitListData): GitListData {
+function withResolvedConfig(data: GitMarkData): GitMarkData {
   return {
     ...data,
     projects: Array.isArray(data.projects) ? data.projects : [],
@@ -129,17 +129,17 @@ export class GitStorageService {
   }
 
   /**
-   * Load GitList data:
-   * - Uses localStorage if valid and either dirty or at least as recent as the bundled data/gitlist.json.
-   * - Otherwise refreshes from bundled data/gitlist.json so deployed commits appear automatically.
+   * Load GitMark data:
+   * - Uses localStorage if valid and either dirty or at least as recent as the bundled data/gitmark.json.
+   * - Otherwise refreshes from bundled data/gitmark.json so deployed commits appear automatically.
    */
-  static loadData(): GitListData {
-    const seed = withResolvedConfig(INITIAL_GITLIST_DATA);
+  static loadData(): GitMarkData {
+    const seed = withResolvedConfig(INITIAL_GITMARK_DATA);
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (isValidGitListData(parsed)) {
+        if (isValidGitMarkData(parsed)) {
           const isDirty = this.hasUncommittedChanges();
           const storedTime = Date.parse(parsed.lastUpdated || '') || 0;
           const seedTime = Date.parse(seed.lastUpdated || '') || 0;
@@ -156,10 +156,10 @@ export class GitStorageService {
   }
 
   /**
-   * Save GitList data to localStorage
+   * Save GitMark data to localStorage
    */
-  static saveDataLocally(data: GitListData, markDirty: boolean = true): void {
-    const nextData: GitListData = {
+  static saveDataLocally(data: GitMarkData, markDirty: boolean = true): void {
+    const nextData: GitMarkData = {
       ...data,
       lastUpdated: new Date().toISOString(),
     };
@@ -167,21 +167,21 @@ export class GitStorageService {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(nextData, null, 2));
       this.setUncommittedChanges(markDirty);
     } catch (e) {
-      console.error('Failed to persist GitList data to localStorage:', e);
+      console.error('Failed to persist GitMark data to localStorage:', e);
     }
   }
 
   /**
-   * Clear local uncommitted draft and restore repository data/gitlist.json
+   * Clear local uncommitted draft and restore repository data/gitmark.json
    */
-  static discardLocalChanges(): GitListData {
+  static discardLocalChanges(): GitMarkData {
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(DIRTY_KEY);
     } catch {
       // ignore storage errors
     }
-    return withResolvedConfig(INITIAL_GITLIST_DATA);
+    return withResolvedConfig(INITIAL_GITMARK_DATA);
   }
 
   /**
@@ -210,9 +210,9 @@ export class GitStorageService {
   /**
    * Pull the latest data file directly from the configured GitHub repository
    */
-  static async fetchFromGitHub(config: GitListConfig): Promise<GitListData> {
+  static async fetchFromGitHub(config: GitMarkConfig): Promise<GitMarkData> {
     const { owner, repo } = parseRepoPath(config.githubRepo);
-    const filePath = config.dataFile || 'data/gitlist.json';
+    const filePath = config.dataFile || 'data/gitmark.json';
     const branch = config.githubBranch || 'main';
     const token = this.getGitHubToken();
 
@@ -239,8 +239,8 @@ export class GitStorageService {
 
     const decoded = decodeBase64Utf8(fileInfo.content);
     const parsed = JSON.parse(decoded);
-    if (!isValidGitListData(parsed)) {
-      throw new Error('Remote file is not a valid GitList JSON dataset.');
+    if (!isValidGitMarkData(parsed)) {
+      throw new Error('Remote file is not a valid GitMark JSON dataset.');
     }
 
     const resolved = withResolvedConfig(parsed);
@@ -259,8 +259,8 @@ export class GitStorageService {
    * PUT /repos/{owner}/{repo}/contents/{path}
    */
   static async commitToGitHub(
-    data: GitListData,
-    commitMessage: string = 'chore(gitlist): update repository bookmarks and categories'
+    data: GitMarkData,
+    commitMessage: string = 'chore(gitmark): update repository bookmarks and categories'
   ): Promise<{ success: boolean; commitUrl?: string; message: string }> {
     const token = this.getGitHubToken();
     if (!token) {
@@ -273,7 +273,7 @@ export class GitStorageService {
     }
 
     const { owner, repo } = parseRepoPath(repoPath);
-    const filePath = (data.config.dataFile || 'data/gitlist.json').replace(/^\/+/, '');
+    const filePath = (data.config.dataFile || 'data/gitmark.json').replace(/^\/+/, '');
     const branch = data.config.githubBranch || 'main';
     const encodedPath = filePath.split('/').map(encodeURIComponent).join('/');
 
@@ -303,7 +303,7 @@ export class GitStorageService {
     }
 
     // 2. Prepare payload
-    const committedData: GitListData = {
+    const committedData: GitMarkData = {
       ...data,
       lastUpdated: new Date().toISOString(),
     };
@@ -311,7 +311,7 @@ export class GitStorageService {
     const base64Content = encodeBase64Utf8(contentString);
 
     const body: Record<string, unknown> = {
-      message: commitMessage.trim() || 'chore(gitlist): update bookmarks',
+      message: commitMessage.trim() || 'chore(gitmark): update bookmarks',
       content: base64Content,
       branch,
     };
@@ -348,27 +348,27 @@ export class GitStorageService {
   }
 
   /**
-   * Export GitList database as a downloadable JSON file
+   * Export GitMark database as a downloadable JSON file
    */
-  static exportJson(data: GitListData): void {
+  static exportJson(data: GitMarkData): void {
     const jsonStr = JSON.stringify(data, null, 2);
     const blob = new Blob([jsonStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `gitlist-backup-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `gitmark-backup-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
 
   /**
-   * Import GitList database from a JSON file
+   * Import GitMark database from a JSON file
    */
-  static async importJson(file: File): Promise<GitListData> {
+  static async importJson(file: File): Promise<GitMarkData> {
     const text = await file.text();
     const parsed = JSON.parse(text);
-    if (!isValidGitListData(parsed)) {
-      throw new Error('Invalid GitList JSON structure. Expected repos, categories, directories, tags, and config.');
+    if (!isValidGitMarkData(parsed)) {
+      throw new Error('Invalid GitMark JSON structure. Expected repos, categories, directories, tags, and config.');
     }
     const resolved = withResolvedConfig(parsed);
     this.saveDataLocally(resolved, true);

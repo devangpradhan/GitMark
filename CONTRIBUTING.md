@@ -1,6 +1,6 @@
-# Contributing to GitList
+# Contributing to GitMark
 
-Thanks for considering contributing to GitList!
+Thanks for considering contributing to GitMark!
 
 ## Development Setup
 
@@ -23,5 +23,5 @@ Thanks for considering contributing to GitList!
 
 - Keep TypeScript strict mode clean (`npm run build` runs `tsc && vite build`).
 - Avoid committing `node_modules/`, `dist/`, or personal access tokens.
-- Keep `data/gitlist.json` clean unless your PR intentionally updates the default seed catalog.
+- Keep `data/gitmark.json` clean unless your PR intentionally updates the default seed catalog.
 - Write concise commit messages (e.g., `feat: ...`, `fix: ...`, `docs: ...`).
