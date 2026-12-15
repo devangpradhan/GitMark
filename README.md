@@ -36,6 +36,40 @@ GitHub Stars only give you flat lists without nested folders, personal project l
 
 ---
 
+## How to Use
+
+### 1. Choose Your View (`Reader` vs `Admin`) & Landing Page
+- First-time visitors see the **Landing Page** with **Try Live Demo**, **Fork & Deploy Free**, and **Already forked? Configure**.
+- Click **Open Workspace** (or click the **GitMark** logo in the top bar anytime to switch back to the overview).
+- Use the **Reader / Admin** toggle in the navbar:
+  - **Reader** gives visitors a clean, distraction-free directory.
+  - **Admin** unlocks adding/editing repos, categories, directories, personal projects, star importing, and committing to GitHub.
+- After forking, you can uncheck **Show landing page to first-time visitors** in **Settings** so your site opens straight into your bookmark index.
+
+### 2. Add Repositories & Import GitHub Stars
+- Click **Add repo**, enter `owner/repo` or a full GitHub URL, and press **Enter** (or click **Fetch**) to pull stars, forks, primary language, license, topics, and owner avatar.
+- Assign a **Category**, **Directory**, **Status** (`Bookmarked`, `Testing`, `Production`, `Archived`), **Rating** (`1–5★`), custom `#tags`, personal **Notes**, and optional **Pin**.
+- To bulk-import existing stars, click **Import stars**, enter a GitHub username, choose a target category/directory, and use **Load more stars** to paginate.
+
+### 3. Tag Libraries with Personal Projects
+- Create projects in the sidebar's **Projects** section (`+`) or inline inside the **Add / Edit repo** modal.
+- Tag any repository with **one or multiple personal projects**, or click a project pill on any card to filter by that project.
+- Open any project from the sidebar to see its stack, click **Manage project repos** to check/uncheck existing bookmarks, or click **Add repo** to add a new repository directly inside that project.
+
+### 4. Search, Filter & Shortcuts
+- Press **`/`** anywhere to focus the search bar (searches repo names, descriptions, languages, notes, `#tags`, and linked project names). Press **`Esc`** to clear or unfocus.
+- Combine sidebar filters (**Views**, **Directories**, **Status**, **Projects**, **Tags**) with **Sort** (`Stars`, `Rating`, `Updated`, `Name`).
+
+### 5. Customize Theme & Export Data
+- Click the **Palette** icon in the navbar to switch between `dark`, `light`, `system`, preset themes, or custom colors, fonts, border radius, and live CSS.
+- Click the **Export** icon to copy/download a formatted `README.md` list or export/import a full `.json` backup.
+
+### 6. Sync Privately or Publicly
+- **Public showcase (same repo):** Commit changes directly to `data/gitmark.json` in your forked repository — GitHub Actions automatically rebuilds your live GitHub Pages site.
+- **Private personal index (optional):** Create a separate private GitHub repository (e.g., `your-username/gitmark-data`), enter it under **Settings → Repository** with a Fine-Grained PAT scoped to that private repo, and use **Commit** / **Pull latest from GitHub** to sync privately across devices.
+
+---
+
 ## Local Development
 
 ```bash
@@ -104,6 +138,7 @@ The development server starts at `http://localhost:3000`.
 │   │   ├── common/
 │   │   ├── directories/
 │   │   ├── export/
+│   │   ├── landing/
 │   │   ├── projects/
 │   │   └── repos/
 │   ├── data/
