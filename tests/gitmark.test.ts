@@ -8,9 +8,16 @@ import {
   encodeBase64Utf8,
   decodeBase64Utf8,
   isValidGitMarkData,
+  isEncryptedLockedData,
   resolveRepoConfig,
   GitStorageService,
 } from '../src/services/gitStorage';
+import {
+  hashPasscode,
+  verifyPasscode,
+  encryptVault,
+  decryptVault,
+} from '../src/services/cryptoService';
 import { generateAwesomeMarkdown } from '../src/services/markdownExport';
 import {
   DEFAULT_CUSTOM_THEME,
@@ -322,4 +329,47 @@ test('GitStorageService.shouldShowLandingInitially respects config, dismissal, a
   } finally {
     (globalThis as Record<string, unknown>).localStorage = prevStorage;
   }
+});
+
+test('cryptoService hashes/verifies passcodes and encrypts/decrypts vault with AES-256-GCM', async () => {
+  const { hash, salt } = await hashPasscode('admin-secret-123');
+  assert.equal(await verifyPasscode('admin-secret-123', hash, salt), true);
+  assert.equal(await verifyPasscode('wrong-passcode', hash, salt), false);
+
+  const initial = GitStorageService.loadData();
+  const payload = await encryptVault(
+    {
+      categories: initial.categories,
+      directories: initial.directories,
+      tags: initial.tags,
+      projects: initial.projects,
+      repos: initial.repos,
+    },
+    'share-key-999'
+  );
+
+  assert.equal(payload.algorithm, 'AES-GCM');
+  assert.ok(payload.ciphertext.length > 0);
+  assert.equal(
+    isEncryptedLockedData({
+      ...initial,
+      config: {
+        ...initial.config,
+        security: { adminLockEnabled: true, isEncrypted: true },
+      },
+      encryptedVault: payload,
+      repos: [],
+      categories: [],
+      directories: [],
+      tags: [],
+      projects: [],
+    }),
+    true
+  );
+
+  const decrypted = await decryptVault(payload, 'share-key-999');
+  assert.equal(decrypted.repos.length, initial.repos.length);
+  assert.equal(decrypted.categories.length, initial.categories.length);
+
+  await assert.rejects(() => decryptVault(payload, 'bad-share-key'), /Incorrect access passphrase/);
 });
