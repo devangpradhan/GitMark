@@ -7,6 +7,7 @@ import { parseGitHubRepo } from '../src/services/githubApi';
 import {
   encodeBase64Utf8,
   decodeBase64Utf8,
+  getStorageScope,
   isValidGitMarkData,
   isEncryptedLockedData,
   resolveRepoConfig,
@@ -372,4 +373,32 @@ test('cryptoService hashes/verifies passcodes and encrypts/decrypts vault with A
   assert.equal(decrypted.categories.length, initial.categories.length);
 
   await assert.rejects(() => decryptVault(payload, 'bad-share-key'), /Incorrect access passphrase/);
+});
+
+test('getStorageScope isolates GitHub Pages repos sharing the same github.io origin', () => {
+  const prevWindow = (globalThis as Record<string, unknown>).window;
+  const prevStorage = (globalThis as Record<string, unknown>).localStorage;
+  try {
+    (globalThis as Record<string, unknown>).localStorage = createMemoryStorage();
+
+    (globalThis as Record<string, unknown>).window = {
+      location: { hostname: 'devangpradhan.github.io', pathname: '/GitMark/' },
+    };
+    assert.equal(getStorageScope(), 'devangpradhan.github.io:gitmark');
+    const gitmarkData = GitStorageService.loadData();
+    GitStorageService.saveDataLocally(
+      { ...gitmarkData, config: { ...gitmarkData.config, githubRepo: 'devangpradhan/GitMark' } },
+      true
+    );
+
+    (globalThis as Record<string, unknown>).window = {
+      location: { hostname: 'devangpradhan.github.io', pathname: '/my-gitmark/' },
+    };
+    assert.equal(getStorageScope(), 'devangpradhan.github.io:my-gitmark');
+    assert.equal(GitStorageService.hasUncommittedChanges(), false);
+    assert.equal(GitStorageService.loadData().config.githubRepo, 'devangpradhan/my-gitmark');
+  } finally {
+    (globalThis as Record<string, unknown>).window = prevWindow;
+    (globalThis as Record<string, unknown>).localStorage = prevStorage;
+  }
 });
